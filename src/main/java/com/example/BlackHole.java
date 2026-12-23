@@ -90,6 +90,7 @@ public final class BlackHole {
 		double craterR = 0;
 		double boomR = 0;
 		double scale = 1.0;
+		boolean displaysGone = false;
 
 		Hole(ServerLevel level, Vec3 start, Vec3 target, ServerPlayer player) {
 			this.level = level;
@@ -291,6 +292,7 @@ public final class BlackHole {
 			h.level.sendParticles(ParticleTypes.LARGE_SMOKE, h.center.x, h.center.y + 3, h.center.z, 400, 15.0, 4.0, 15.0, 0.1);
 			h.level.playSound(null, h.center.x, h.center.y, h.center.z,
 					SoundEvents.GENERIC_EXPLODE, SoundSource.BLOCKS, 10.0f, 0.4f);
+
 			int R = (int) Math.ceil(BOOM_RADIUS);
 			int cx = (int) Math.floor(h.target.x);
 			int cz = (int) Math.floor(h.target.z);
@@ -306,7 +308,7 @@ public final class BlackHole {
 	private static void boom(Hole h) {
 		Vec3 t = h.target;
 		double prev = h.boomR;
-		double next = Math.min(BOOM_RADIUS, BOOM_RADIUS * ((h.phaseAge) / (double) BOOM_TICKS));
+		double next = Math.min(BOOM_RADIUS, BOOM_RADIUS * (h.phaseAge / (double) BOOM_TICKS));
 		h.boomR = next;
 
 		int cx = (int) Math.floor(t.x);
@@ -440,7 +442,6 @@ public final class BlackHole {
 		}
 	}
 
-
 	// Material spirals inward from the outer disk toward the core
 	private static void spiralFlow(Hole h) {
 		for (int i = 0; i < 6; i++) {
@@ -473,7 +474,7 @@ public final class BlackHole {
 			double a = Math.PI * i / 16.0;
 			double rad = CORE_RADIUS + 1.5;
 			double x = h.center.x + Math.cos(a) * rad;
-			double y = h.center.y + Math.sin(a) * rad * 0.35 + 0.0;
+			double y = h.center.y + Math.sin(a) * rad * 0.35;
 			double z = h.center.z;
 			h.level.sendParticles(new DustParticleOptions(0xBFE0FF, 1.1f), x, y, z, 1, 0, 0, 0, 0);
 			h.level.sendParticles(new DustParticleOptions(0xBFE0FF, 1.1f), x, h.center.y - Math.sin(a) * rad * 0.35, z, 1, 0, 0, 0, 0);
